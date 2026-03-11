@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA SNEAKS - Limited Edition Sneaker Store</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&family=Oswald:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Typography Hierarchy */
+        .heading-hero {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .heading-lg {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.75rem, 5vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .heading-md {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .text-glow {
+            background: linear-gradient(135deg, #00f2ff 0%, #bc13fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(5, 5, 5, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .glass-hover {
+            background: rgba(5, 5, 5, 0.5);
+            border: 1px solid rgba(0, 242, 255, 0.3);
+        }
+
+        /* Gradients & Glows */
+        .glow-cyan {
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.3);
+        }
+
+        .glow-text-cyan {
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+        }
+
+        .gradient-border {
+            background: linear-gradient(135deg, #00f2ff, #bc13fe);
+            padding: 1px;
+        }
+
+        .gradient-border-inner {
+            background: #050505;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(0, 242, 255, 0.8);
+            }
+        }
+
+        @keyframes rotate-3d {
+            0% {
+                opacity: 1;
+                transform: rotateY(0) scale(1);
+            }
+            50% {
+                opacity: 0;
+                transform: rotateY(45deg) scale(0.8);
+            }
+            100% {
+                opacity: 0;
+                transform: rotateY(0) scale(1);
+            }
+        }
+
+        @keyframes bounce-in {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes glow-shift {
+            0% {
+                box-shadow: 0 0 60px rgba(0, 242, 255, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 80px rgba(188, 19, 254, 0.4);
+            }
+            100% {
+                box-shadow: 0 0 60px rgba(0, 242, 255, 0.4);
+            }
+        }
+
+        @keyframes bg-radial {
+            0% {
+                background: radial-gradient(circle at center, rgba(0, 242, 255, 0.15) 0%, transparent 70%);
+            }
+            50% {
+                background: radial-gradient(circle at center, rgba(188, 19, 254, 0.15) 0%, transparent 70%);
+            }
+            100% {
+                background: radial-gradient(circle at center, rgba(0, 242, 255, 0.15) 0%, transparent 70%);
+            }
+        }
+
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2.5s ease-in-out infinite;
+        }
+
+        .glow-shift {
+            animation: glow-shift 3s ease-in-out infinite;
+        }
+
+        .swiper-slide-active .shoe-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        header.glass {
+            background: rgba(5, 5, 5, 0.6);
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00f2ff, #bc13fe);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu */
+        #mobileMenu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        #mobileMenu.active {
+            display: flex;
+        }
+
+        .mobile-nav-link {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-link:hover {
+            color: #00f2ff;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: bg-radial 6s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-w-6xl;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-intro {
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            letter-spacing: 0.1em;
+            color: #00f2ff;
+            text-transform: uppercase;
+            font-weight: 600;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .hero-title {
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .hero-description {
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            line-height: 1.6;
+            color: #b0b0b0;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: 0.4s;
+            opacity: 0;
+            flex-wrap: wrap;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            padding: 12px 32px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00f2ff, #bc13fe);
+            color: #050505;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid #00f2ff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 242, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.95);
+        }
+
+        .btn-sm {
+            padding: 8px 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Swiper */
+        .swiper-container {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+
+        @media (max-width: 768px) {
+            .swiper-container {
+                max-width: 100%;
+                max-width: 350px;
+            }
+        }
+
+        .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .shoe-image-wrapper {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .shoe-image-wrapper {
+                height: 300px;
+            }
+        }
+
+        .shoe-float {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 30px rgba(0, 242, 255, 0.2));
+        }
+
+        .slider-info {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .slider-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .slider-price {
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: #00f2ff;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .swiper-pagination {
+            bottom: -40px !important;
+        }
+
+        .swiper-pagination-bullet {
+            background: rgba(0, 242, 255, 0.4);
+            width: 10px;
+            height: 10px;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #00f2ff;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.6);
+        }
+
+        /* Featured Drops Section */
+        .featured-drops {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f2ff, transparent);
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            margin-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .drops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .drops-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .drop-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            group/card;
+        }
+
+        .drop-card-inner {
+            background: rgba(10, 10, 10, 0.6);
+            border: 2px solid rgba(0, 242, 255, 0.15);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: all 0.4s ease;
+            height: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .drop-card:hover .drop-card-inner {
+            border-color: #00f2ff;
+            background: rgba(0, 242, 255, 0.05);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+            transform: translateY(-10px);
+        }
+
+        .drop-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), rgba(188, 19, 254, 0.1));
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .drop-image {
+                height: 300px;
+            }
+        }
+
+        .drop-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        .drop-card:hover .drop-image img {
+            transform: scale(1.1);
+        }
+
+        .drop-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .drop-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00f2ff, #bc13fe);
+            color: #050505;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .drop-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .drop-price {
+            color: #00f2ff;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .drop-status {
+            color: #b0b0b0;
+            font-size: 0.85rem;
+        }
+
+        .drop-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+        }
+
+        .btn-quick-add {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.85rem;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        @media (hovering: hover) {
+            .drop-card:hover .btn-quick-add {
+                opacity: 1;
+                transform: scale(1);
+                pointer-events: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .btn-quick-add {
+                opacity: 1;
+                transform: scale(1);
+                pointer-events: auto;
+            }
+        }
+
+        .btn-details {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.85rem;
+        }
+
+        /* Tech Specs Section */
+        .tech-specs {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, rgba(0, 242, 255, 0.05) 0%, rgba(188, 19, 254, 0.05) 100%);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .accordion-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .accordion-item {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 242, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item.active {
+            border-color: #00f2ff;
+            background: rgba(0, 242, 255, 0.05);
+        }
+
+        .accordion-header {
+            padding: 1.5rem;
+            background: rgba(10, 10, 10, 0.4);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .accordion-item.active .accordion-header {
+            background: rgba(0, 242, 255, 0.1);
+        }
+
+        .accordion-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .accordion-icon {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+            color: #00f2ff;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+            color: #b0b0b0;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .accordion-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .feature-tag {
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            padding: 0.75rem;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        /* Sticky Contact Button */
+        .sticky-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .sticky-cta {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00f2ff, #bc13fe);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #050505;
+            font-weight: 700;
+            font-size: 1.2rem;
+            animation: pulse-glow 2.5s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 242, 255, 0.5);
+        }
+
+        .floating-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            background: rgba(5, 5, 5, 0.8);
+            border-top: 1px solid rgba(0, 242, 255, 0.1);
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #00f2ff;
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+
+        /* Utilities */
+        @media (max-width: 768px) {
+            .hide-mobile {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .show-mobile {
+                display: none !important;
+            }
+        }
+
+        /* Safe Area Padding for Notch */
+        @supports (padding: max(0px)) {
+            body {
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="glass">
+        <div class="flex items-center justify-between px-4 md:px-8 py-4 max-w-7xl mx-auto">
+            <!-- Logo -->
+            <div class="heading-md text-glow font-bold">
+                AURA
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex gap-8 flex-1 justify-center">
+                <a href="#home" class="nav-link">HOME</a>
+                <a href="#drops" class="nav-link">DROPS</a>
+                <a href="#tech" class="nav-link">TECH SPECS</a>
+                <a href="#contact" class="nav-link">CONTACT</a>
+            </nav>
+
+            <!-- Right Section -->
+            <div class="flex items-center gap-4">
+                <button class="hidden md:flex items-center gap-2 text-sm font-semibold hover:text-cyan-400 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    CART (0)
+                </button>
+                <button class="hidden md:block px-6 py-2 text-sm font-semibold border border-cyan-400 rounded hover:bg-cyan-400/10 hover:text-cyan-400 transition">
+                    LOGIN
+                </button>
+                <button id="mobileMenuBtn" class="md:hidden flex items-center justify-center w-10 h-10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu">
+        <button id="closeMobileMenu" class="absolute top-6 right-6 text-2xl">
+            ✕
+        </button>
+        <a href="#home" class="mobile-nav-link">HOME</a>
+        <a href="#drops" class="mobile-nav-link">DROPS</a>
+        <a href="#tech" class="mobile-nav-link">TECH SPECS</a>
+        <a href="#contact" class="mobile-nav-link">CONTACT</a>
+        <button class="mobile-nav-link mt-4">CART (0)</button>
+        <button class="mobile-nav-link">LOGIN</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="hero-container">
+            <!-- Left Content -->
+            <div class="hero-content">
+                <div class="hero-intro">ONLY THE FINEST</div>
+                <h1 class="heading-hero text-glow">
+                    LIMITED EDITION SNEAKERS
+                </h1>
+                <p class="hero-description">
+                    Crafted with precision. Designed with passion. Every pair tells a story of innovation and luxury. Welcome to the future of footwear.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary">
+                        <span>EXPLORE NOW</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>WATCH VIDEO</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Content - Swiper -->
+            <div class="swiper-container">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="shoe-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop" alt="AURA X1 Phoenix" class="shoe-float">
+                            </div>
+                            <div class="slider-info">
+                                <div class="slider-title">AURA X1 PHOENIX</div>
+                                <div class="slider-price">$299</div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="shoe-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1595777707802-21f82dfa29f6?w=400&h=400&fit=crop" alt="AURA X2 NEBULA" class="shoe-float">
+                            </div>
+                            <div class="slider-info">
+                                <div class="slider-title">AURA X2 NEBULA</div>
+                                <div class="slider-price">$329</div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="shoe-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400&h=400&fit=crop" alt="AURA X3 ZENITH" class="shoe-float">
+                            </div>
+                            <div class="slider-info">
+                                <div class="slider-title">AURA X3 ZENITH</div>
+                                <div class="slider-price">$349</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Drops -->
+    <section id="drops" class="featured-drops">
+        <div class="section-header">
+            <h2 class="heading-lg section-title text-glow">CURRENT DROPS</h2>
+            <p class="section-description">
+                Discover our latest limited edition releases. Each drop is carefully curated and available for a limited time only.
+            </p>
+        </div>
+
+        <div class="drops-grid">
+            <!-- Drop Card 1 -->
+            <div class="drop-card animate-on-scroll">
+                <div class="drop-card-inner">
+                    <div class="drop-image">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop" alt="PHOENIX EDGE">
+                    </div>
+                    <div class="drop-badge">LIMITED</div>
+                    <div class="drop-name">PHOENIX EDGE</div>
+                    <div class="drop-details">
+                        <div class="drop-price">$299</div>
+                        <div class="drop-status">42 Left</div>
+                    </div>
+                    <div class="drop-actions">
+                        <button class="btn btn-primary btn-quick-add">ADD</button>
+                        <button class="btn btn-secondary btn-details">DETAILS</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drop Card 2 -->
+            <div class="drop-card animate-on-scroll" style="animation-delay: 0.1s;">
+                <div class="drop-card-inner">
+                    <div class="drop-image">
+                        <img src="https://images.unsplash.com/photo-1595777707802-21f82dfa29f6?w=400&h=400&fit=crop" alt="NEBULA PRIME">
+                    </div>
+                    <div class="drop-badge">EXCLUSIVE</div>
+                    <div class="drop-name">NEBULA PRIME</div>
+                    <div class="drop-details">
+                        <div class="drop-price">$329</div>
+                        <div class="drop-status">28 Left</div>
+                    </div>
+                    <div class="drop-actions">
+                        <button class="btn btn-primary btn-quick-add">ADD</button>
+                        <button class="btn btn-secondary btn-details">DETAILS</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drop Card 3 -->
+            <div class="drop-card animate-on-scroll" style="animation-delay: 0.2s;">
+                <div class="drop-card-inner">
+                    <div class="drop-image">
+                        <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400&h=400&fit=crop" alt="ZENITH ULTRA">
+                    </div>
+                    <div class="drop-badge">RARE</div>
+                    <div class="drop-name">ZENITH ULTRA</div>
+                    <div class="drop-details">
+                        <div class="drop-price">$349</div>
+                        <div class="drop-status">15 Left</div>
+                    </div>
+                    <div class="drop-actions">
+                        <button class="btn btn-primary btn-quick-add">ADD</button>
+                        <button class="btn btn-secondary btn-details">DETAILS</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drop Card 4 -->
+            <div class="drop-card animate-on-scroll" style="animation-delay: 0.3s;">
+                <div class="drop-card-inner">
+                    <div class="drop-image">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop" alt="CRYSTAL EDGE">
+                    </div>
+                    <div class="drop-badge">LIMITED</div>
+                    <div class="drop-name">CRYSTAL EDGE</div>
+                    <div class="drop-details">
+                        <div class="drop-price">$279</div>
+                        <div class="drop-status">58 Left</div>
+                    </div>
+                    <div class="drop-actions">
+                        <button class="btn btn-primary btn-quick-add">ADD</button>
+                        <button class="btn btn-secondary btn-details">DETAILS</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drop Card 5 -->
+            <div class="drop-card animate-on-scroll" style="animation-delay: 0.4s;">
+                <div class="drop-card-inner">
+                    <div class="drop-image">
+                        <img src="https://images.unsplash.com/photo-1548883016-b72a6c9dd5a1?w=400&h=400&fit=crop" alt="NOVA FUSION">
+                    </div>
+                    <div class="drop-badge">COMING SOON</div>
+                    <div class="drop-name">NOVA FUSION</div>
+                    <div class="drop-details">
+                        <div class="drop-price">$399</div>
+                        <div class="drop-status">Pre-Order</div>
+                    </div>
+                    <div class="drop-actions">
+                        <button class="btn btn-primary btn-quick-add">NOTIFY</button>
+                        <button class="btn btn-secondary btn-details">DETAILS</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drop Card 6 -->
+            <div class="drop-card animate-on-scroll" style="animation-delay: 0.5s;">
+                <div class="drop-card-inner">
+                    <div class="drop-image">
+                        <img src="https://images.unsplash.com/photo-1552820728-8ac54a90362c?w=400&h=400&fit=crop" alt="VOID SONIC">
+                    </div>
+                    <div class="drop-badge">EXCLUSIVE</div>
+                    <div class="drop-name">VOID SONIC</div>
+                    <div class="drop-details">
+                        <div class="drop-price">$369</div>
+                        <div class="drop-status">8 Left</div>
+                    </div>
+                    <div class="drop-actions">
+                        <button class="btn btn-primary btn-quick-add">ADD</button>
+                        <button class="btn btn-secondary btn-details">DETAILS</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Specs Section -->
+    <section id="tech" class="tech-specs">
+        <div class="section-header">
+            <h2 class="heading-lg section-title text-glow">TECHNOLOGY</h2>
+            <p class="section-description">
+                Discover the cutting-edge technology powering every AURA sneaker.
+            </p>
+        </div>
+
+        <div class="accordion-container">
+            <!-- Accordion Item 1 -->
+            <div class="accordion-item active animate-on-scroll">
+                <div class="accordion-header">
+                    <h3 class="accordion-title">AIR-CUSHION TECHNOLOGY</h3>
+                    <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Our proprietary Air-Cushion system provides superior comfort and responsive energy return. Engineered with pressurized hollow spheres distributed throughout the midsole, this technology absorbs impact forces and delivers unmatched cushioning for all-day wear.</p>
+                        <div class="accordion-features">
+                            <div class="feature-tag">🎯 Precision Engineering</div>
+                            <div class="feature-tag">⚡ Energy Return</div>
+                            <div class="feature-tag">🛡️ Impact Protection</div>
+                            <div class="feature-tag">♾️ Durability</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accordion Item 2 -->
+            <div class="accordion-item animate-on-scroll" style="animation-delay: 0.1s;">
+                <div class="accordion-header">
+                    <h3 class="accordion-title">ECO-LEATHER CONSTRUCTION</h3>
+                    <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Sustainability meets luxury with our Eco-Leather upper. Made from innovative plant-based materials, this premium vegan leather alternative offers the aesthetic and durability of traditional leather while minimizing environmental impact. Each pair supports regenerative farming practices.</p>
+                        <div class="accordion-features">
+                            <div class="feature-tag">🌱 Plant-Based</div>
+                            <div class="feature-tag">♻️ Sustainable</div>
+                            <div class="feature-tag">🌍 Eco-Friendly</div>
+                            <div class="feature-tag">✨ Premium Feel</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accordion Item 3 -->
+            <div class="accordion-item animate-on-scroll" style="animation-delay: 0.2s;">
+                <div class="accordion-header">
+                    <h3 class="accordion-title">GRIP-FUSION OUTSOLE</h3>
+                    <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>The Grip-Fusion outsole combines advanced rubber compounds with geometric traction patterns for unparalleled grip on any surface. Whether you're on wet concrete or smooth hardwood, experience confidence with every step.</p>
+                        <div class="accordion-features">
+                            <div class="feature-tag">🏃 All-Terrain</div>
+                            <div class="feature-tag">💪 Grip Control</div>
+                            <div class="feature-tag">🔄 Durable Rubber</div>
+                            <div class="feature-tag">⚙️ Precision Tread</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky CTA Button -->
+    <a href="https://t.me/yourbotusername" target="_blank" class="sticky-cta">
+        <button class="floating-btn pulse-glow" title="Get Drop Alerts on Telegram">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a11.955 11.955 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.5-1.359 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.485-1.304.475-.429-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.155.338-.315.738-.465 2.806-1.206 4.974-1.889 5.987-1.888.2 0 .405.022.606.066z"/>
+            </svg>
+        </button>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" class="footer-link">ABOUT</a>
+                <a href="#" class="footer-link">RETURNS</a>
+                <a href="#" class="footer-link">SHIPPING</a>
+                <a href="#" class="footer-link">PRIVACY</a>
+                <a href="#" class="footer-link">TERMS</a>
+            </div>
+            <p>&copy; 2025 AURA SNEAKS. All rights reserved. Limited Edition Never Compromises.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenuBtn = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+
+        // Mobile menu link clicks should close the menu
+        document.querySelectorAll('#mobileMenu .mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Swiper Initialization
+        const swiper = new Swiper('.mySwiper', {
+            loop: true,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            speed: 800,
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            },
+            touchEventsTarget: 'container',
+            grabCursor: true,
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Accordion Functionality
+        const accordionItems = document.querySelectorAll('.accordion-item');
+
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all accordions
+                accordionItems.forEach(i => {
+                    i.classList.remove('active');
+                });
+                
+                // Open clicked accordion if it wasn't open
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // GSAP Scroll Animations for Hero Section
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: '.hero-section',
+                start: 'top center',
+                end: 'bottom center',
+                scrub: 1,
+            }
+        })
+        .to('.hero-bg', {
+            backgroundPosition: '50% 100%',
+            duration: 1
+        }, 0);
+
+        // Quick Add Button Feedback
+        document.querySelectorAll('.btn-quick-add').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✓ ADDED';
+                btn.style.color = '#00f2ff';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 1500);
+            });
+        });
+
+        // Floating button interaction
+        const floatingBtn = document.querySelector('.floating-btn');
+        floatingBtn.addEventListener('click', () => {
+            // Haptic feedback simulation
+            if (navigator.vibrate) {
+                navigator.vibrate(10);
+            }
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll indicator
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.borderBottomColor = 'rgba(0, 242, 255, 0.2)';
+            } else {
+                header.style.borderBottomColor = 'rgba(0, 242, 255, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
